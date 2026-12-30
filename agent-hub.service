@@ -1,0 +1,31 @@
+[Unit]
+Description=Agent Hub project collaboration
+After=network.target
+
+[Service]
+DynamicUser=yes
+User=agenthub
+WorkingDirectory=/opt/agent-hub
+Environment=PYTHONPATH=/opt/agent-hub/lib
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 server.py
+StateDirectory=agent-hub
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+MemoryMax=240M
+TasksMax=36
+
+[Install]
+WantedBy=multi-user.target

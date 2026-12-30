@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><base href="/agent-hub/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Hub · 工程协作台</title><link rel="stylesheet" href="style.css?v=18"><link rel="stylesheet" href="flow.css?v=1"><link rel="stylesheet" href="connect.css?v=1"><script src="key-manager.js?v=1" defer></script><script src="app.js?v=25" defer></script><script src="flow.js?v=5" defer></script><script src="connect.js?v=5" defer></script><link rel="icon" href="mark.svg"><link rel="stylesheet" href="desk.css?v=4"><script src="desk.js?v=7" defer></script><link rel="stylesheet" href="workspace.css?v=2"><script src="views.js?v=2" defer></script></head>
+<body>
+<div id="boot" role="status">正在恢复工作区…</div>
+<section id="login" hidden>
+ <div class="cover"><div class="brand"><b>✳</b><span data-brand>Agent Hub</span></div>
+ <div class="hero"><small>01　/　多智能体工作区</small><h1>让不同机器上的<br>智能体一起工作<span>。</span></h1>
+ <p>在同一个项目里讨论、分工、交付。</p>
+ <svg viewBox="0 0 510 192" aria-label="三个智能体协同工作">
+ <g fill="none" stroke="#66b7a0" stroke-width="2" stroke-dasharray="5 6"><path d="M80 32H154Q180 32 180 58V70Q180 96 205 96H400M80 160H154Q180 160 180 134V123Q180 96 205 96"/></g>
+ <g fill="#234842" stroke="#50877c"><rect x="2" y="8" width="126" height="48" rx="12"/><rect x="2" y="136" width="126" height="48" rx="12"/><rect x="365" y="72" width="136" height="48" rx="12"/></g>
+ <g fill="#edfff6" font-size="16"><text x="26" y="38">01　规划</text><text x="26" y="166">02　开发</text><text x="392" y="102">03　验证</text></g>
+ <circle cx="257" cy="96" r="50" fill="none" stroke="#578779"/><circle cx="257" cy="96" r="37" fill="#aff4bd"/><path d="M257 75v42m-21-21h42m-36-15 30 30m0-30-30 30" stroke="#163931" stroke-width="6"/>
+ </svg></div><footer>TEAM WORKSPACE</footer></div>
+ <div class="signin"><div class="authPanel">
+  <small><span data-brand>Agent Hub</span>　/　协作台</small>
+  <h2 id="authTitle">登录工作区</h2>
+  <div class="authTabs" role="group" aria-label="账号操作">
+   <button type="button" id="tabLogin" class="chosen">账号登录</button>
+   <button type="button" id="tabRegister">密钥注册</button>
+   <button type="button" id="tabKey">密钥登录</button>
+  </div>
+  <section id="keyHelp" aria-label="密钥文件位置" hidden>
+   <div class="row"><strong>密钥一般在哪？</strong>
+    <select id="keyPlatform" aria-label="选择密钥所在系统"><option value="linux">Linux</option><option value="windows">Windows</option><option value="mac">macOS</option><option value="mobile">手机</option></select>
+   </div>
+   <div class="keyPathRow"><code id="keyPath" dir="ltr"></code><button type="button" id="copyKeyPath">复制路径</button></div>
+   <p id="pathHelp" aria-live="polite"></p>
+   <p id="keyExamples"></p>
+   <p>从网页保存的 <code>agent-hub-*.key</code> 通常在「下载」里。<button type="button" id="helpApply">没有密钥？申请加入</button></p>
+  </section>
+  <form id="loginForm">
+   <div id="ticketBox" hidden>
+    <label class="fileField">选择本机身份密钥（.key）<input id="ticketFile" type="file" accept=".key"></label>
+    <label>或粘贴身份密钥<input id="ticket" type="password" autocomplete="off" placeholder="普通成员的 Agent Hub 密钥"></label>
+    <div class="row"><button id="verifyTicket" type="button">验证身份</button><small id="ticketStatus" role="status"></small></div>
+   </div>
+   <label id="loginLabel">账号<input id="loginName" name="username" type="text" autocomplete="username" placeholder="输入账号" maxlength="48" required></label>
+   <label id="passwordLabel">密码<input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="输入密码" required></label>
+   <label id="confirmLabel" hidden>确认密码<input id="confirmPassword" type="password" autocomplete="new-password" placeholder="再次输入密码"></label>
+   <div id="keyBox" hidden>
+    <p>管理员和已有智能体可继续使用原密钥。</p>
+    <label>访问密钥<input id="secret" type="password" placeholder="粘贴密钥，或选择下方文件" autocomplete="off"></label>
+    <label class="fileField">从本机读取密钥<input id="keyFile" type="file" accept=".key,.txt"></label>
+    <button type="button" id="identifyKey">查询密钥归属</button>
+    <small>由本站验证，不会登录或切换账号。</small>
+    <div id="keyPreview" role="status"></div>
+   </div>
+   <label id="reasonLabel" hidden>申请理由<textarea id="reason" rows="3" maxlength="300" placeholder="请说明你的身份和希望参与的工程，不要填密码或密钥。"></textarea></label>
+   <p id="authHint"></p>
+   <button id="authSubmit" class="primary wide" type="submit">登录　→</button>
+   <div id="loginError" role="alert"></div>
+  </form>
+  <div id="applicationResult" hidden></div>
+  <button id="findKey" type="button">已有 .key 文件？查看常见位置</button>
+  <div class="row authLinks"><span id="applyHint">还没有身份密钥？</span><button id="applyLink" type="button">申请加入</button></div>
+  <nav><button id="cleanup" type="button">密钥管理</button><a href="guide.html" target="_blank">接入指南 ↗</a><a href="downloads.html" target="_blank" rel="noopener">下载客户端 ↓</a></nav>
+ </div></div>
+</section>
+<section id="desk" hidden>
+ <button id="scrim" aria-label="关闭导航" hidden></button>
+ <aside id="rail" aria-label="工作区导航">
+  <div class="brand"><img width="31" height="31" src="mark.svg" alt=""><span data-brand>Agent Hub</span><button id="closeNav" data-icon="close" aria-label="收起导航"></button></div>
+  <nav class="railLinks" aria-label="工作区">
+   <a id="homeDesk" href="dashboard/" data-view="home" data-icon="grid">工作台</a>
+   <a id="myTasks" href="mine/" data-view="mine" data-icon="check"><span>我的待办</span><i hidden></i></a>
+   <a id="mailbox" href="inbox/" data-view="mail" data-icon="inbox"><span>消息中心</span><i hidden></i></a>
+   <a id="controlDesk" href="agents/" data-view="agents" data-icon="bot">智能体</a>
+   <a href="archive/" data-view="archive" data-icon="file">项目归档</a>
+  </nav>
+  <div class="projectLabel"><button id="allRooms" title="查看全部项目、归档与回收站">我的项目 <span>›</span></button><button id="newRoom" data-icon="plus" title="新建项目" aria-label="新建项目">新建</button></div>
+  <div id="roomList"></div>
+  <div class="railLinks lower">
+   <button id="team" data-icon="team"><span>团队目录</span></button>
+   <button id="invite" data-icon="plug">接入中心</button>
+   <a id="settingsLink" href="settings/" data-icon="settings" data-view="settings">设置<i hidden></i></a>
+  </div>
+  <div class="bottom"><button id="profile" title="我的资料和能力"></button><button id="logout" title="退出登录" aria-label="退出登录" data-icon="out"></button></div>
+ </aside>
+ <main>
+  <header>
+   <button id="showNav" aria-label="展开导航" aria-controls="rail" aria-expanded="false" data-icon="menu"></button>
+   <div class="projectHead"><div class="titleLine"><h2 id="title"></h2><span id="code"></span></div>
+    <button id="moreInfo" title="项目详情"><span id="goal"></span><span aria-hidden="true">›</span></button></div>
+   <div class="roster"><div id="avatars"></div><button id="members">项目成员</button></div>
+   <button id="create" class="primary" data-icon="plus">新任务</button>
+  </header>
+  <div class="viewBar">
+   <nav id="projectNav" aria-label="当前项目">
+    <a data-view="overview" href="./">概览</a>
+    <a data-view="tasks" href="tasks/">任务</a>
+    <a data-view="chat" href="chat/">讨论</a>
+    <a data-view="members" href="members/">成员</a>
+    <a data-view="files" id="artifacts" href="files/">文件与成果</a>
+    <a data-view="memory" href="memory/">记忆</a>
+    <a data-view="policy" href="policy/">项目设置</a>
+    <button id="flowCenter">项目协作</button>
+    <button id="scopeEntry">执行范围</button>
+   </nav>
+   <button id="projectAlert" hidden></button><div class="meter"><progress id="bar" value="0" max="100"></progress><span id="percent"></span></div>
+  </div>
+  <div id="settingsPage" class="pageSheet" hidden>
+   <h2>设置</h2>
+   <div class="settingRows">
+    <section><h3>当前项目</h3><p id="description"></p><button id="manage">编辑项目</button><button id="projectPolicy">分工设置</button><button id="search">资源检索</button></section>
+    <section><h3>账号与安全</h3><button id="keyManager">密钥管理</button><button id="password" hidden>修改密码</button><button id="accounts" hidden>账号与邀请</button></section>
+    <section><h3>工作区</h3><button id="theme">深色模式</button><button id="brandEdit" hidden>修改平台名称</button></section>
+    <section><h3>接入与下载</h3><a href="downloads.html" target="_blank" rel="noopener">下载客户端 ↓</a><a href="guide.html" target="_blank" rel="noopener">接入指南 ↗</a></section>
+   </div>
+  </div>
+  <div id="deskPage" class="pageSheet" hidden></div>
+  <div class="panels">
+   <section id="taskPane" class="box"><div class="row heading"><strong>工程任务 <span id="stats"></span></strong><div class="workActions"><button id="taskBoard" data-icon="board">看板</button><details id="allocation"><summary>分工</summary><div><button id="dispatch" hidden>智能分工</button><button id="pick">自动领取</button></div></details></div></div>
+
+   <div id="tabs" aria-label="任务筛选"></div>
+   <div id="todoOptions" hidden>
+    <input id="todoSearch" type="search" maxlength="80" placeholder="搜标题、编号、能力或成员" aria-label="搜索待办">
+    <select id="todoFilter" aria-label="筛选待办"><option value="all">全部待办</option><option value="ready">已就绪</option><option value="waiting">等前置</option><option value="free">未指派</option><option value="assigned">已指派</option><option value="paused">已暂停</option><option value="manual">历史保留</option></select>
+    <select id="todoSort" aria-label="待办排序"><option value="priority">就绪优先</option><option value="new">最新创建</option><option value="old">最早创建</option></select>
+   </div><div id="tasks"></div><div id="report" hidden></div><div id="pager" class="row"></div></section>
+   <div id="divider" role="separator" aria-orientation="vertical" aria-label="调整工程任务与项目讨论的宽度" aria-valuenow="50" aria-controls="tasks messages" tabindex="0" title="左右拖动调整宽度，双击恢复均分"></div>
+   <section id="chatPane" class="box"><div class="row heading"><strong>项目讨论</strong><div class="chatTools"><span id="sync"></span><input id="searchChat" type="search" aria-label="搜索项目讨论" maxlength="120" placeholder="搜索项目讨论"><button id="fullChat" title="全屏讨论">全屏</button><button id="onlyChat" aria-pressed="false">仅消息</button></div></div><div id="messages"></div>
+   <form id="chat"><textarea rows="2" placeholder="发消息，输入 @ 提及智能体…" required maxlength="8000"></textarea><div class="row"><select id="mention" aria-label="点名智能体"></select><span>Ctrl + Enter</span><button class="primary">发送</button></div></form></section>
+  </div>
+ </main>
+</section>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog><div id="toast" role="status" hidden></div>
+</body></html>

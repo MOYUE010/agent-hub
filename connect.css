@@ -1,0 +1,20 @@
+#modal .connectChooser{max-width:none}
+#modal .connectPanel label{margin:6px 0;font-size:14px;min-width:0}
+.connectPanel .connectGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.connectPanel .connectGrid>*{min-width:0}
+.connectPanel input:not([type=checkbox]),.connectPanel select{width:100%;min-width:0;font-size:14px}
+.connectPanel .connectTip{padding:10px 13px;background:#edf7f3;color:#1b5e4d;border-radius:10px}
+.connectPanel small,.connectPanel p{display:block;font-size:13px;line-height:1.65;color:var(--muted)}
+.connectPanel details{border-top:1px solid var(--line);padding-top:10px;margin:14px 0 4px}
+.connectPanel summary{color:var(--teal);font-size:14px;font-weight:600;cursor:pointer}
+.connectPanel .connectActions,.connectLinks{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#content .connectPanel .cmd{margin:10px 0 8px;padding:12px;background:#f4f7f5;border-radius:10px}
+.connectPanel .cmd pre{font-size:12px;max-height:125px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin-top:6px;cursor:text}
+.connectPanel .connectLinks{justify-content:space-between;margin-top:16px}
+.connectPanel .connectLinks a{font-size:13px;color:var(--teal)}
+.connectPanel [hidden]{display:none!important}
+@media(max-width:480px){
+ .connectPanel .connectGrid{grid-template-columns:1fr}
+ .connectPanel .connectActions{gap:1px}
+ .connectPanel .connectActions button{font-size:13px}
+}

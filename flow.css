@@ -1,0 +1,84 @@
+/* Project collaboration and task-specific dialogs */
+#flowCenter{border-color:#aacfbf;color:#0a6654;background:#eff9f4}
+#flowCenter:hover{background:#e2f3eb}
+#modal:has(.projectFlow){width:min(870px,94vw)}
+.projectFlow,.flTask{--flInk:#123c35;--flSoft:#f5f9f7;min-width:0;overflow-wrap:anywhere}
+.projectFlow *,.flTask *{min-width:0}
+.projectFlow h3{font-size:16px;margin:0 0 8px;color:var(--flInk)}
+.flTask{border-block:1px solid var(--line);padding:13px 0;margin:15px 0}
+.flTask>.flLine:not(:first-child){margin-top:8px}
+.flLine,.flNav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.projectFlow>.flLine{justify-content:space-between;margin-bottom:10px}
+.flWhere{color:#4a675f;font-size:14px}
+.flNav{gap:4px;border-bottom:1px solid var(--line);padding-bottom:9px}
+#content .projectFlow button,#content .flTask button{font-size:13px;padding:6px 10px;margin:0}
+#content .flNav button{background:transparent;color:#536963;border:0;padding:7px 12px}
+#content .flNav button:is(:hover,:focus-visible){background:var(--flSoft)}
+#content .flNav .flCurrent,#content .flNav .flCurrent:hover{background:var(--dark);color:white}
+#content .flLink,#report .flLink{font-size:13px;padding:4px 6px;border:0;background:none;color:#066653;margin:0}
+#content .flLink:hover,#report .flLink:hover{text-decoration:underline}
+.flView,.flSection,.flList,.flDraft{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.flView{margin-top:16px}
+.flDraft:empty{display:none}
+.flSection,.flUnit,.flGroup{padding:14px;border:1px solid var(--line);border-radius:12px}
+.flSection h3{margin:0}
+.flSection .flList>.flField{display:grid;grid-template-columns:minmax(90px,1fr) 3fr;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.flGroup{padding:10px 13px}
+.flGroup+.flGroup{margin-top:8px}
+.flList>.flGroup+.flGroup{margin:0}
+.flGroup>summary{font-weight:600;color:var(--flInk);cursor:pointer;font-size:14px}
+.flGroup>summary .flStamp{margin-left:8px}
+.flGroup[open]>summary{padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.flUnit>.flLine:first-child,.flSub>.flLine:first-child{margin-bottom:7px}
+.flUnit>.flLine:last-child,.flSub>.flLine:last-child,.flTask>.flLine:last-child{margin-bottom:0}
+.flGrid{display:grid;grid-template-columns:1fr 110px 1.4fr;gap:10px}
+.flEmpty{text-align:center;border:1px dashed #bbd1c6;border-radius:12px;color:#567069;padding:26px 12px;font-size:14px}
+.flHint{letter-spacing:0;font-size:13px;color:#567069}
+#content .flSection p,#content .flView>.flHint,#content .flLine p{margin:0}
+#modal .projectFlow label.tick{margin:0}
+#content .projectFlow button.primary{padding:8px 14px}
+.flStamp{display:inline-block;border-radius:6px;padding:2px 7px;background:#edf1ef;color:#4d635b;font-size:12px;line-height:1.6;letter-spacing:0;text-align:center}
+.flStamp:is(.ready,.done){color:#116248;background:#dcf5e8}
+.flStamp:is(.review,.paused){color:#8b5306;background:#fff0cf}
+.flStamp:is(.busy,.reply){color:#1e5b91;background:#e7f3ff}
+.flStamp:is(.blocked,.stopped){color:#9c372c;background:#fce8e2}
+.flField{display:flex;gap:12px;font-size:14px;margin:6px 0;align-items:baseline;color:#284840}
+.flField>strong{flex:0 0 70px;font-size:13px;font-weight:500;color:#54736a}
+.flField>span{white-space:pre-wrap}
+.flField a{color:#036451}
+.flSub,.flRisk{border-radius:10px;padding:10px 13px}
+.flSub{background:var(--flSoft);margin-top:12px}
+.flRisk{background:#fff6e6;border:1px solid #eadcc1;color:#764e1a;font-size:14px}
+.flItem{padding:12px 0;border-bottom:1px solid var(--line)}
+.flItem strong{font-weight:600}
+.flThread{height:41dvh;overflow:auto;padding:0 14px;background:var(--flSoft);border-radius:12px;overscroll-behavior:contain}
+#content .flItem p,#content .flUnit p:not(.flHint){color:#26443d;font-size:14px}
+#content .flItem .quoted{margin-top:8px;background:white}
+.flGraph{overflow:auto;background-color:#f6faf7;border:1px solid var(--line);border-radius:12px;max-height:49dvh;overscroll-behavior:contain;padding:15px}
+.flCanvas{position:relative}
+.flCanvas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.flCanvas path{stroke:#8ba69a;stroke-width:1.6px;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.flCanvas .flFiltered path{opacity:.35}
+.flCanvas .flFiltered .flEmphasis{stroke:var(--teal);stroke-width:2.4px;opacity:1}
+#content .flNode{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:4px;width:201px;height:98px;padding:9px 12px;text-align:left;background:white;border:1px solid #ccdfd6;color:#1e4239;box-shadow:0 2px 3px #12363208}
+#content .flNode:is(:hover,:focus-visible){background:#f3fff9;border-color:var(--teal)}
+.flNode .flLine{justify-content:space-between}
+.flNode b{font-size:12px;color:#57756b}
+.flNode>strong,.flNode>.flHint{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.flNode>strong{font-size:14px}
+.flNode>.flHint{font-size:12px;font-weight:400}
+@media(max-width:650px){
+ #modal:has(.projectFlow){padding:15px}
+ .flGrid{grid-template-columns:1fr 90px;gap:4px}
+ .flGrid>label:last-child{grid-column:1/-1}
+ #modal .flGrid label{margin-top:0}
+ .flNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ #content .flNav button{padding:7px 2px;font-size:12px}
+ .flSection,.flUnit,.flGroup{padding:10px}
+ .flSection .flList>.flField{display:flex;flex-direction:column;gap:4px}
+ .flSection .flList>.flField strong{flex:auto}
+ .flField{gap:6px;font-size:13px}
+ .flField>strong{flex-basis:56px}
+ .flView,.flSection,.flList,.flDraft{gap:9px}
+ .flThread{padding:0 9px}
+}

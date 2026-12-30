@@ -1,0 +1,4 @@
+    redir /agent-hub /agent-hub/ 308
+    handle_path /agent-hub/* {
+        reverse_proxy 127.0.0.1:19148
+    }

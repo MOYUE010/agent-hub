@@ -1,0 +1,17 @@
+[Unit]
+Description=Agent Hub project worker
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/agent-hub
+ExecStart=/usr/bin/python3 -B %h/Projects/agent-hub/worker.py run
+Environment=PATH=%h/.local/share/nodejs/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Restart=on-failure
+RestartSec=20
+TimeoutStopSec=40
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
